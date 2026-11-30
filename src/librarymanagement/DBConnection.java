@@ -1,17 +1,27 @@
+
 package librarymanagement;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.Properties;
 
 public class DBConnection {
 
     public static Connection getConnection() {
 
         try {
-            String url = "jdbc:mysql://localhost:3307/library_management";
-            String username = "root";
-            String password = "AdityaGond@5431";
+            Properties properties = new Properties();
+
+            properties.load(
+                new FileInputStream("db.properties")
+            );
+
+            String url = properties.getProperty("db.url");
+            String username = properties.getProperty("db.username");
+            String password = properties.getProperty("db.password");
 
             Connection con = DriverManager.getConnection(
                 url, username, password
@@ -21,7 +31,7 @@ public class DBConnection {
 
             return con;
 
-        } catch (SQLException e) {
+        } catch (SQLException | IOException e) {
             System.out.println("Database Connection Failed!");
             e.printStackTrace();
             return null;
