@@ -1,0 +1,17 @@
+
+# NetBeans generated files
+/build/
+/dist/
+/nbdist/
+/nbbuild/
+
+# Private database configuration
+db.properties
+
+# Java generated files
+*.class
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
